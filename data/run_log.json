@@ -1,20 +1,24 @@
 {
- "ran": "2026-12-31T04:50Z",
+ "ran": "2026-12-31T16:24Z",
  "markets": [
-  "KR"
+  "KR",
+  "JP",
+  "TW",
+  "CN"
  ],
  "fx": {
   "USD": 1.0,
-  "KRW": 1329.8699951171875,
-  "JPY": 162.3990020751953,
-  "TWD": 33.06800079345703,
-  "CNY": 6.6631999015808105,
-  "EUR": 0.9437000155448914,
-  "GBP": 0.7875499725341797,
-  "CHF": 0.8698999881744385,
-  "SEK": 10.584099769592285,
-  "DKK": 7.05571985244751,
-  "NOK": 9.981900215148926
+  "KRW": 1328.949951171875,
+  "JPY": 162.81900024414062,
+  "TWD": 33.10599899291992,
+  "CNY": 6.653600215911865,
+  "EUR": 0.9463000297546387,
+  "GBP": 0.7876999974250793,
+  "CHF": 0.8735899925231934,
+  "SEK": 10.636630058288574,
+  "DKK": 7.076809883117676,
+  "NOK": 10.022250175476074,
+  "PLN": 4.196139812469482
  },
  "logs": [
   {
@@ -29,7 +33,7 @@
     "377460.KQ",
     "043220.KQ"
    ],
-   "ath_init": 5,
+   "ath_init": 3,
    "asof": "2026-12-30",
    "counts": {
     "ath": 8,
@@ -37,6 +41,32 @@
     "near": 16
    },
    "status": "ok"
+  },
+  {
+   "market": "JP",
+   "status": "FAIL",
+   "error": "RuntimeError: HTTPError: 404 Client Error: Not Found for url: https://www.jpx.co.jp/english/markets/statistics-equities/misc/tvdivq0000001vg2-att/data_e.xls",
+   "trace": "^^^^^^^^^^\n  File \"/home/runner/work/new-high-tracker/new-high-tracker/src/track.py\", line 144, in load_universe\n    df = U.BUILDERS[mkt]()\n         ^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/new-high-tracker/new-high-tracker/src/universe.py\", line 106, in jp\n    r = get(\"https://www.jpx.co.jp/english/markets/statistics-equities/misc/tvdivq0000001vg2-att/data_e.xls\")\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/new-high-tracker/new-high-tracker/src/universe.py\", line 29, in get\n    raise RuntimeError(f\"{type(last).__name__}: {str(last)[:200]}\")\nRuntimeError: HTTPError: 404 Client Error: Not Found for url: https://www.jpx.co.jp/english/markets/statistics-equities/misc/tvdivq0000001vg2-att/data_e.xls\n"
+  },
+  {
+   "market": "TW",
+   "universe": "ok 2008",
+   "prices": "2008/2008 수신",
+   "failed_sample": [],
+   "ath_init": 2008,
+   "asof": "2026-12-31",
+   "counts": {
+    "ath": 0,
+    "h52": 0,
+    "near": 0
+   },
+   "status": "ok"
+  },
+  {
+   "market": "CN",
+   "status": "FAIL",
+   "error": "RuntimeError: HTTPError: 502 Server Error: Bad Gateway for url: https://push2.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f20&fs=m%3A0%2Bt%3A6%2Cm%3A0%2Bt%3A80%2Cm%3A1%2Bt%3A2%2Cm%3A1%2Bt%3A23&field",
+   "trace": "^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/new-high-tracker/new-high-tracker/src/track.py\", line 144, in load_universe\n    df = U.BUILDERS[mkt]()\n         ^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/new-high-tracker/new-high-tracker/src/universe.py\", line 149, in cn\n    j = get(\"https://push2.eastmoney.com/api/qt/clist/get\", params={\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/new-high-tracker/new-high-tracker/src/universe.py\", line 29, in get\n    raise RuntimeError(f\"{type(last).__name__}: {str(last)[:200]}\")\nRuntimeError: HTTPError: 502 Server Error: Bad Gateway for url: https://push2.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f20&fs=m%3A0%2Bt%3A6%2Cm%3A0%2Bt%3A80%2Cm%3A1%2Bt%3A2%2Cm%3A1%2Bt%3A23&field\n"
   }
  ]
 }

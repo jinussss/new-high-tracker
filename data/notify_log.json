@@ -5,11 +5,17 @@
  "chat_has_space": false,
  "token_has_space": false,
  "markets": [
-  "KR"
+  "KR",
+  "TW"
  ],
  "results": [
   {
    "market": "KR",
+   "status": 403,
+   "error": "Forbidden: the bot can't send messages to the bot"
+  },
+  {
+   "market": "TW",
    "status": 403,
    "error": "Forbidden: the bot can't send messages to the bot"
   },
