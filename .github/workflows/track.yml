@@ -58,7 +58,15 @@ jobs:
       - name: 대시보드 생성
         run: python src/render.py
 
+      - name: 텔레그램 알림
+        if: ${{ (github.event_name == 'schedule' && github.event.schedule != '10 2 * * 6') || (github.event_name == 'workflow_dispatch' && inputs.notify) }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python src/notify.py
+
       - name: 결과 커밋
+        if: always()
         run: |
           git config user.name "new-high-bot"
           git config user.email "actions@users.noreply.github.com"
@@ -66,10 +74,3 @@ jobs:
           git diff --cached --quiet || git commit -m "data: $(date -u +%Y-%m-%d) new highs"
           git pull --rebase -q origin main || true
           git push
-
-      - name: 텔레그램 알림
-        if: ${{ (github.event_name == 'schedule' && github.event.schedule != '10 2 * * 6') || (github.event_name == 'workflow_dispatch' && inputs.notify) }}
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python src/notify.py

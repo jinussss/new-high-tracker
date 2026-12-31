@@ -58,6 +58,19 @@ def main() -> None:
     mkts = [m for m in (p.read_text().strip().split(",") if p.exists() else []) if m]
     token, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
     api = f"https://api.telegram.org/bot{token}"
+    # 진단 기록(비밀값은 남기지 않음): data/notify_log.json
+    diag = {"token_present": bool(token), "chat_present": bool(chat),
+            "chat_format": ("숫자" if (chat or "").lstrip("-").isdigit() else "@주소" if (chat or "").startswith("@") else "형식 이상") if chat else None,
+            "chat_has_space": bool(chat) and chat != chat.strip(), "token_has_space": bool(token) and token != token.strip(),
+            "markets": mkts, "results": []}
+    token, chat = (token or "").strip(), (chat or "").strip()
+    api = f"https://api.telegram.org/bot{token}"
+    if token:
+        try:
+            g = requests.get(f"{api}/getMe", timeout=30).json()
+            diag["bot"] = {"ok": g.get("ok"), "username": (g.get("result") or {}).get("username"), "error": g.get("description")}
+        except Exception as e:  # noqa: BLE001
+            diag["bot"] = {"ok": False, "error": type(e).__name__}
     for m in mkts:
         d = json.loads((ROOT / "data" / "latest" / f"{m}.json").read_text(encoding="utf-8"))
         text = message(d)[:4000]
@@ -67,11 +80,17 @@ def main() -> None:
         r = requests.post(f"{api}/sendMessage", timeout=30, data={
             "chat_id": chat, "text": text, "parse_mode": "HTML", "disable_web_page_preview": "true"})
         print(m, r.status_code, r.text[:200] if r.status_code != 200 else "sent")
+        diag["results"].append({"market": m, "status": r.status_code,
+                                "error": None if r.status_code == 200 else r.json().get("description")})
     if token and chat and mkts and os.environ.get("SEND_HTML", "1") == "1":
         with open(ROOT / "docs" / "index.html", "rb") as f:
             r = requests.post(f"{api}/sendDocument", timeout=120, data={"chat_id": chat, "caption": "신고가 트래커 대시보드 파일"},
                               files={"document": ("신고가_트래커.html", f, "text/html")})
         print("doc", r.status_code)
+        diag["results"].append({"document": r.status_code})
+    (ROOT / "data" / "notify_log.json").write_text(json.dumps(diag, ensure_ascii=False, indent=1), encoding="utf-8")
+    if token and chat and any(x.get("status", 200) != 200 for x in diag["results"]):
+        sys.exit("텔레그램 전송 실패 — data/notify_log.json 확인")
 
 
 if __name__ == "__main__":
