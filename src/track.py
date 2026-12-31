@@ -48,6 +48,7 @@ def compute(high: pd.DataFrame, close: pd.DataFrame, vol: pd.DataFrame, ath_prio
     ath_before = pd.concat([ath_prior.reindex(high.columns), high.iloc[:-1].max()], axis=1).max(axis=1)
 
     ok = last_c.notna() & last_h.notna() & (bars >= min_bars) & (turnover.fillna(0) >= min_turnover) & prior_max.notna()
+    ok &= last_c <= last_h * 1.005          # 종가가 고가보다 높은 행은 시세 오류라 제외함
     h52 = ok & (last_h >= prior_max)
     ath = ok & (last_h >= ath_before)
     top52 = np.maximum(prior_max, last_h)
