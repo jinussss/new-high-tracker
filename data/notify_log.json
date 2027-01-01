@@ -4,8 +4,25 @@
  "chat_format": "숫자",
  "chat_has_space": false,
  "token_has_space": false,
- "markets": [],
- "results": [],
+ "markets": [
+  "KR",
+  "TW"
+ ],
+ "results": [
+  {
+   "market": "KR",
+   "status": 403,
+   "error": "Forbidden: the bot can't send messages to the bot"
+  },
+  {
+   "market": "TW",
+   "status": 403,
+   "error": "Forbidden: the bot can't send messages to the bot"
+  },
+  {
+   "document": 403
+  }
+ ],
  "bot": {
   "ok": true,
   "username": "stock_high_bot",
