@@ -1,20 +1,18 @@
 {
- "ran": "2027-01-01T16:40Z",
+ "ran": "2027-01-02T02:42Z",
  "markets": [
-  "KR",
-  "JP",
-  "TW",
-  "CN"
+  "EU",
+  "US"
  ],
  "fx": {
   "USD": 1.0,
-  "KRW": 1326.800048828125,
-  "JPY": 162.5500030517578,
+  "KRW": 1333.6099853515625,
+  "JPY": 162.427001953125,
   "TWD": 33.06679916381836,
   "CNY": 6.654300212860107,
-  "EUR": 0.947700023651123,
-  "GBP": 0.7894600033760071,
-  "CHF": 0.8743399977684021,
+  "EUR": 0.9436500072479248,
+  "GBP": 0.7873499989509583,
+  "CHF": 0.8689000010490417,
   "SEK": 10.65839958190918,
   "DKK": 7.090700149536133,
   "NOK": 10.037300109863281,
@@ -22,51 +20,16 @@
  },
  "logs": [
   {
-   "market": "KR",
-   "universe": "ok 2775",
-   "prices": "2769/2775 수신",
-   "failed_sample": [
-    "066410.KQ",
-    "121800.KQ",
-    "068940.KQ",
-    "217480.KQ",
-    "377460.KQ",
-    "043220.KQ"
-   ],
-   "ath_init": 3,
-   "asof": "2026-12-30",
-   "counts": {
-    "ath": 8,
-    "h52": 27,
-    "near": 16
-   },
-   "status": "ok"
-  },
-  {
-   "market": "JP",
+   "market": "EU",
    "status": "FAIL",
-   "error": "RuntimeError: HTTPError: 404 Client Error: Not Found for url: https://www.jpx.co.jp/english/markets/statistics-equities/misc/tvdivq0000001vg2-att/data_e.xls",
-   "trace": "^^^^^^^^^^\n  File \"/home/runner/work/new-high-tracker/new-high-tracker/src/track.py\", line 144, in load_universe\n    df = U.BUILDERS[mkt]()\n         ^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/new-high-tracker/new-high-tracker/src/universe.py\", line 106, in jp\n    r = get(\"https://www.jpx.co.jp/english/markets/statistics-equities/misc/tvdivq0000001vg2-att/data_e.xls\")\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/new-high-tracker/new-high-tracker/src/universe.py\", line 29, in get\n    raise RuntimeError(f\"{type(last).__name__}: {str(last)[:200]}\")\nRuntimeError: HTTPError: 404 Client Error: Not Found for url: https://www.jpx.co.jp/english/markets/statistics-equities/misc/tvdivq0000001vg2-att/data_e.xls\n"
+   "error": "RuntimeError: HTTPError: 500 Server Error: Internal Server Error for url: https://www.ishares.com/uk/individual/en/products/251931/ishares-stoxx-europe-600-ucits-etf-de-fund/1506575576011.ajax?fileType=csv&fileName=EXSA_holdi",
+   "trace": "uni = load_universe(mkt, log).set_index(\"ticker\")\n          ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/new-high-tracker/new-high-tracker/src/track.py\", line 144, in load_universe\n    df = U.BUILDERS[mkt]()\n         ^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/new-high-tracker/new-high-tracker/src/universe.py\", line 178, in eu\n    text = get(url).content.decode(\"utf-8-sig\", \"ignore\")\n           ^^^^^^^^\n  File \"/home/runner/work/new-high-tracker/new-high-tracker/src/universe.py\", line 29, in get\n    raise RuntimeError(f\"{type(last).__name__}: {str(last)[:200]}\")\nRuntimeError: HTTPError: 500 Server Error: Internal Server Error for url: https://www.ishares.com/uk/individual/en/products/251931/ishares-stoxx-europe-600-ucits-etf-de-fund/1506575576011.ajax?fileType=csv&fileName=EXSA_holdi\n"
   },
   {
-   "market": "TW",
-   "universe": "ok 2007",
-   "prices": "2007/2007 수신",
-   "failed_sample": [],
-   "ath_init": 51,
-   "asof": "2026-12-31",
-   "counts": {
-    "ath": 18,
-    "h52": 37,
-    "near": 14
-   },
-   "status": "ok"
-  },
-  {
-   "market": "CN",
+   "market": "US",
    "status": "FAIL",
-   "error": "RuntimeError: HTTPError: 502 Server Error: Bad Gateway for url: https://push2.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f20&fs=m%3A0%2Bt%3A6%2Cm%3A0%2Bt%3A80%2Cm%3A1%2Bt%3A2%2Cm%3A1%2Bt%3A23&field",
-   "trace": "^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/new-high-tracker/new-high-tracker/src/track.py\", line 144, in load_universe\n    df = U.BUILDERS[mkt]()\n         ^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/new-high-tracker/new-high-tracker/src/universe.py\", line 149, in cn\n    j = get(\"https://push2.eastmoney.com/api/qt/clist/get\", params={\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/new-high-tracker/new-high-tracker/src/universe.py\", line 29, in get\n    raise RuntimeError(f\"{type(last).__name__}: {str(last)[:200]}\")\nRuntimeError: HTTPError: 502 Server Error: Bad Gateway for url: https://push2.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f20&fs=m%3A0%2Bt%3A6%2Cm%3A0%2Bt%3A80%2Cm%3A1%2Bt%3A2%2Cm%3A1%2Bt%3A23&field\n"
+   "error": "RuntimeError: ReadTimeout: HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=60)",
+   "trace": "   ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/new-high-tracker/new-high-tracker/src/track.py\", line 144, in load_universe\n    df = U.BUILDERS[mkt]()\n         ^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/new-high-tracker/new-high-tracker/src/universe.py\", line 77, in us\n    j = get(f\"https://api.nasdaq.com/api/screener/stocks?tableonly=true&limit=25&offset=0&download=true&exchange={ex}\").json()\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/new-high-tracker/new-high-tracker/src/universe.py\", line 29, in get\n    raise RuntimeError(f\"{type(last).__name__}: {str(last)[:200]}\")\nRuntimeError: ReadTimeout: HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=60)\n"
   }
  ]
 }
